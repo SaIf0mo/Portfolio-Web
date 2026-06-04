@@ -1,0 +1,44 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark , .dark *));
+.t {
+  color: rgba(red, green, blue, alpha);
+}
+@theme {
+  --color-txt: rgb(244, 244, 245);
+  --color-sub: rgb(161, 161, 170);
+  --color-blue: rgb(93, 188, 252);
+  --color-bgHeader: rgb(39, 39, 42);
+  --color-bg: rgb(0, 0, 0);
+  --color-bg2: rgb(24, 24, 27);
+  --color-border: rgb(63, 63, 70, 0.4);
+}
+
+@variant dark {
+  /* --color-bg: rgba(128, 128, 128, 0.766); */
+  --color-bg2: rgb(244, 244, 245, 0.9);
+  --color-bgHeader: rgb(228, 228, 231);
+
+  --color-txt: rgb(24, 24, 27);
+  --color-sub: rgb(113, 113, 122);
+  --color-blue: rgb(14, 165, 233);
+  --color-border: rgba(63, 63, 70, 0.15);
+}
+
+.t {
+  color: rgba(128, 128, 128, 0.766);
+}
+
+/* Marquee Animation */
+@keyframes marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(calc(-50% - 2rem)); /* بيتحرك بدقة تامة لمنع أي رفة أو قفزة في الحركة */
+  }
+}
+
+.animate-marquee {
+  animation: marquee 25s linear infinite;
+}
