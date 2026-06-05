@@ -48,7 +48,7 @@ const Marquee = () => {
   ];
 
   return (
-    <div className="relative w-screen left-1/2 right-1/2 -ml-[50vw] -mr-[50vw] py-6 bg-bg2/30 border-y border-border/60 overflow-hidden my-10 select-none">
+    <div className="relative w-screen left-1/2 right-1/2 -ml-[50vw] -mr-[50vw] py-6 bg-bg2/30 border-y border-border/60 overflow-hidden my-10 select-none shadow-2xl">
       <div className="absolute inset-y-0 left-0 w-20 bg-gradient-to-r from-bgHeader to-transparent z-10 pointer-events-none" />
       <div className="absolute inset-y-0 right-0 w-20 bg-gradient-to-l from-bgHeader to-transparent z-10 pointer-events-none" />
       <div className="flex w-max gap-16 items-center group">
@@ -65,7 +65,7 @@ const Marquee = () => {
         </div>
         <div
           className="flex gap-16 items-center animate-marquee whitespace-nowrap group-hover:[animation-play-state:paused]"
-          aria-hidden="true"
+          aria-hidden="flash"
         >
           {techs.map((tech, index) => (
             <div
