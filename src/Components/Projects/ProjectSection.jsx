@@ -3,6 +3,7 @@ import "../../index.css";
 import { FaLink } from "react-icons/fa";
 import { BsGithub } from "react-icons/bs";
 import { FaRightLong } from "react-icons/fa6";
+import { motion ,AnimatePresence} from "framer-motion";
 
 export default function ProjectSection() {
   const [activeCategory, setActiveCategory] = useState("all");
@@ -107,11 +108,16 @@ export default function ProjectSection() {
         </button>
       </div>
       {/* right Section */}
-      {/* right Section */}
       <section className="h-[550px] overflow-y-auto scrollbar-none">
+          <AnimatePresence>
         <div className="grid gap-3 grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
+          
           {filteredprojects.map((project, id) => (
-            <section
+            <motion.section
+              layout 
+              initial={{ opacity: 0, scale: 0.4 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.3 ,type:"spring", stiffness: 100,damping: 8}}
               key={id}
               className="rounded overflow-hidden shadow border border-border space-y-3.5 hover:border-blue hover:scale-101 hover:rotate-1 transition-all"
             >
@@ -141,9 +147,10 @@ export default function ProjectSection() {
                   <FaRightLong className="self-center" />
                 </a>
               </div>
-            </section>
+            </motion.section>
           ))}
         </div>
+          </AnimatePresence>
       </section>
     </main>
   );

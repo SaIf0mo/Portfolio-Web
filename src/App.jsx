@@ -5,6 +5,9 @@ import Marquee from "./Components/Marquee";
 // import ProjectsSection from "./Components/Projects/ProjectsSection";
 import ProjectSection from "./Components/Projects/ProjectSection";
 import ScrollToTop from "./Components/ScrollTop";
+import { Contact } from "lucide-react";
+import ContactUs from "./Components/ContactUs";
+import Footer from "./Components/Footer";
 
 export default function App() {
   return (
@@ -17,6 +20,7 @@ export default function App() {
         </header>
         <main>
           <Hero />
+          <div className="w-full h-[1px] mt-4 bg-sub  shadow shadow-border"></div>
           <ScrollToTop />
           <section>
             <Marquee />
@@ -25,7 +29,16 @@ export default function App() {
         {/* Projects Page */}
         <section>
           <ProjectSection />
+          <div className="w-full h-[1px] mt-4 bg-sub  shadow shadow-border"></div>
         </section>
+        {/* Contact us */}
+        <section>
+          <ContactUs />
+        </section>
+        {/* Footer */}
+        <footer>
+          <Footer />
+        </footer>
       </div>
     </div>
   );
