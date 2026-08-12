@@ -17,7 +17,7 @@ const Hero = () => {
           <img
             src={Me}
             alt="my Face image"
-            className="h-24 w-24 border-4 rounded-full border-border"
+            className="h-24 w-24 border-4 rounded-full border-border shadow-2xl"
           />
           <span className="self-end -ml-6 -mt-0.5 h-6 w-6 rounded-full bg-white flex items-center justify-center">
             <BadgeCheck className="text-blue-500" />
@@ -94,7 +94,14 @@ const Hero = () => {
           loop
           autoplay
           src={DevAnimation}
-          style={{ width: "100%", height: "100%",position:"relative",top:0,left:0,zIndex:0 }}
+          style={{
+            width: "100%",
+            height: "100%",
+            position: "relative",
+            top: 0,
+            left: 0,
+            zIndex: 0,
+          }}
         />
       </div>
     </section>

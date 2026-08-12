@@ -29,16 +29,64 @@
   color: rgba(128, 128, 128, 0.766);
 }
 
+/* SCroll Bar */
+::-webkit-scrollbar {
+  width: 0.5rem;
+  /* height: 0.5rem; */
+  background: var(--color-txt);
+  opacity: 0.5;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-bg2);
+  border-radius: 9999px;
+}
+
 /* Marquee Animation */
 @keyframes marquee {
   0% {
     transform: translateX(0%);
   }
   100% {
-    transform: translateX(calc(-50% - 2rem)); /* بيتحرك بدقة تامة لمنع أي رفة أو قفزة في الحركة */
+    transform: translateX(
+      calc(-50% - 2rem)
+    ); /* بيتحرك بدقة تامة لمنع أي رفة أو قفزة في الحركة */
   }
 }
 
 .animate-marquee {
   animation: marquee 25s linear infinite;
+}
+
+/* -----Projects Filter------ */
+.filter > button {
+  padding: 5px 10px;
+  width: 9.5rem;
+  font-size: 1rem;
+  font-weight: 400;
+  border-radius: 8px;
+  border: 1px solid gray;
+  background: var(--color-border);
+  cursor: pointer;
+  color: var(--color-txt);
+  opacity: .8;
+  transition: all .3s;
+}
+
+.filter button.active , .filter > button:hover{
+  opacity: 1;
+  border-color: var(--color-blue);
+  box-shadow: 0 0 2px ;
+  font-weight: 600;
+  scale: 1.03;
+  color: white;
+}
+/* -------Scroll bar--------- */
+@layer utilities {
+  .scrollbar-none::-webkit-scrollbar {
+    display: none;
+  }
+  .scrollbar-none {
+    -ms-overflow-style: none;  
+    scrollbar-width: none; 
+  }
 }

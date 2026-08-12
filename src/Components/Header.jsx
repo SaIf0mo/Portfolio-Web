@@ -1,5 +1,5 @@
 import { SunMoon, TextAlignJustify, SunMedium } from "lucide-react";
-import { useState,useEffect } from "react";
+import { useState, useEffect } from "react";
 
 const links = [
   { name: "Home", href: "/" },
@@ -10,14 +10,16 @@ const links = [
 ];
 
 const NavMenu = ({ menu }) => {
-  useEffect(()=>{
-    document.body.style.overflow = 'hidden';
-    return () => document.body.style.overflow = 'unset';
+  useEffect(() => {
+    document.body.style.overflow = "hidden";
+    return () => (document.body.style.overflow = "unset");
   }, []);
   return (
     <div className="fixed inset-0 h-screen w-screen bg-bgHeader/90">
-      <div className="relative  mt-10 w-96 container mx-auto border border-border
-       rounded-2xl shadow shadow-bg px-4 py-8 bg-bg2 flex flex-col items-center gap-10 ">
+      <div
+        className="relative z-20 mt-10 w-96 container mx-auto border border-border
+       rounded-2xl shadow shadow-bg px-4 py-8 bg-bg2 flex flex-col items-center gap-10 "
+      >
         {links.map((link) => (
           <a
             key={link.name}
@@ -45,7 +47,7 @@ const NavMenu = ({ menu }) => {
 export default function Header() {
   const [theme, setTheme] = useState("light");
   const [menu, setMenu] = useState(false);
-  
+
   const toggleTheme = () => {
     document.documentElement.classList.toggle("dark");
     setTheme(theme === "light" ? "dark" : "light");
@@ -61,9 +63,9 @@ export default function Header() {
         }}
       />
 
-      {menu && <NavMenu menu={setMenu} /> }
+      {menu && <NavMenu menu={setMenu} />}
 
-      <ul className="hidden  sm:flex items-center gap-10 px-6 py-2 rounded-2xl bg-bgHeader border border-border ">
+      <ul className="hidden sm:flex items-center gap-10 px-6 py-2 rounded-2xl bg-bgHeader border border-border ">
         {links.map((link, id) => (
           <li
             key={id}
